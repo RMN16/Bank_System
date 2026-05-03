@@ -1,0 +1,31 @@
+package com.bank.controller;
+
+import com.bank.dto.ClientRequestDTO;
+import com.bank.model.Client;
+import com.bank.service.ClientService;
+import jakarta.validation.Valid;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/api/clients")
+@CrossOrigin(origins = "http://localhost:3000")
+public class ClientController {
+
+    @Autowired
+    private ClientService clientService;
+
+    @PostMapping
+    public ResponseEntity<Client> addClient(@Valid @RequestBody ClientRequestDTO request) {
+        Client client = clientService.addClient(request);
+        return new ResponseEntity<>(client, HttpStatus.CREATED);
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<Client> getClient(@PathVariable Long id) {
+        Client client = clientService.getClientById(id);
+        return ResponseEntity.ok(client);
+    }
+}

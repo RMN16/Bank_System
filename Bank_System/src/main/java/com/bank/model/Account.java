@@ -6,29 +6,31 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "accounts")
+@Table(name = "account")
 public class Account {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Integer id;
+
+    @Column(name = "client_id", nullable = false, length = 13)
+    private String clientId;
 
     @NotBlank(message = "IBAN is required")
-    @Column(unique = true, nullable = false)
+    @Column(unique = true, nullable = false, length = 34)
     private String iban;
 
-    @NotNull(message = "Balance is required")
     @Column(nullable = false, precision = 19, scale = 2)
-    private BigDecimal balance;
+    private BigDecimal balance = BigDecimal.ZERO;
 
-    @NotNull(message = "Status is required")
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private AccountStatus status;
+    private AccountStatus status = AccountStatus.ACTIVE;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "client_id", nullable = false)
-    private Client client;
+    @NotNull(message = "Account type is required")
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private AccountType type;
 
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
@@ -38,6 +40,10 @@ public class Account {
 
     public enum AccountStatus {
         ACTIVE, CLOSED
+    }
+
+    public enum AccountType {
+        CHECKING, SAVINGS, BUSINESS
     }
 
     @PrePersist
@@ -53,16 +59,19 @@ public class Account {
 
     public Account() {}
 
-    public Account(String iban, BigDecimal balance, AccountStatus status, Client client) {
+    public Account(String clientId, String iban, BigDecimal balance, AccountType type) {
+        this.clientId = clientId;
         this.iban = iban;
         this.balance = balance;
-        this.status = status;
-        this.client = client;
+        this.type = type;
     }
 
     // Getters and Setters
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
+    public Integer getId() { return id; }
+    public void setId(Integer id) { this.id = id; }
+
+    public String getClientId() { return clientId; }
+    public void setClientId(String clientId) { this.clientId = clientId; }
 
     public String getIban() { return iban; }
     public void setIban(String iban) { this.iban = iban; }
@@ -73,12 +82,9 @@ public class Account {
     public AccountStatus getStatus() { return status; }
     public void setStatus(AccountStatus status) { this.status = status; }
 
-    public Client getClient() { return client; }
-    public void setClient(Client client) { this.client = client; }
+    public AccountType getType() { return type; }
+    public void setType(AccountType type) { this.type = type; }
 
     public LocalDateTime getCreatedAt() { return createdAt; }
-    public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
-
     public LocalDateTime getUpdatedAt() { return updatedAt; }
-    public void setUpdatedAt(LocalDateTime updatedAt) { this.updatedAt = updatedAt; }
 }

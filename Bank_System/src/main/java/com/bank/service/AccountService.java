@@ -36,29 +36,37 @@ public class AccountService {
             throw new BusinessException("Initial deposit cannot be negative");
         }
 
+        // Parse account type
+        Account.AccountType accountType;
+        try {
+            accountType = Account.AccountType.valueOf(request.getAccountType().toUpperCase());
+        } catch (IllegalArgumentException e) {
+            throw new BusinessException("Invalid account type. Must be CHECKING, SAVINGS, or BUSINESS");
+        }
+
         // Create new account
         Account account = new Account(
+                request.getClientId(),
                 request.getIban(),
                 request.getInitialDeposit(),
-                Account.AccountStatus.ACTIVE,
-                client
+                accountType
         );
 
         return accountRepository.save(account);
     }
 
-    public Account getAccountById(Long id) {
+    public Account getAccountById(Integer id) {
         return accountRepository.findById(id)
                 .orElseThrow(() -> new BusinessException("Account not found with id: " + id));
     }
 
     @Transactional
-    public void closeAccount(Long accountId, Long clientId) {
+    public void closeAccount(Integer accountId, String clientId) {
         Account account = accountRepository.findById(accountId)
                 .orElseThrow(() -> new BusinessException("Account not found with id: " + accountId));
 
         // Verify account belongs to client
-        if (!account.getClient().getId().equals(clientId)) {
+        if (!account.getClientId().equals(clientId)) {
             throw new BusinessException("Account does not belong to the specified client");
         }
 

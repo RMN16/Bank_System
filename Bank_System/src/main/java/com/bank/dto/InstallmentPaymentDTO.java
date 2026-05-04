@@ -5,29 +5,29 @@ import java.math.BigDecimal;
 
 public class InstallmentPaymentDTO {
 
-    @NotNull(message = "Credit ID is required")
-    private Long creditId;
+    @NotNull(message = "Loan ID is required")
+    private Integer loanId;
 
-    @NotNull(message = "Client ID is required")
-    private Long clientId;
+    @NotBlank(message = "Client ID is required")
+    private String clientId;
 
-    @NotNull(message = "Installment number is required")
-    @Positive(message = "Installment number must be positive")
-    private Integer installmentNumber;
+    @NotNull(message = "Month number is required")
+    @Positive(message = "Month number must be positive")
+    private Integer monthNumber;
 
     @NotNull(message = "Payment amount is required")
     @Positive(message = "Payment amount must be positive")
     private BigDecimal paymentAmount;
 
     // Getters and Setters
-    public Long getCreditId() { return creditId; }
-    public void setCreditId(Long creditId) { this.creditId = creditId; }
+    public Integer getLoanId() { return loanId; }
+    public void setLoanId(Integer loanId) { this.loanId = loanId; }
 
-    public Long getClientId() { return clientId; }
-    public void setClientId(Long clientId) { this.clientId = clientId; }
+    public String getClientId() { return clientId; }
+    public void setClientId(String clientId) { this.clientId = clientId; }
 
-    public Integer getInstallmentNumber() { return installmentNumber; }
-    public void setInstallmentNumber(Integer installmentNumber) { this.installmentNumber = installmentNumber; }
+    public Integer getMonthNumber() { return monthNumber; }
+    public void setMonthNumber(Integer monthNumber) { this.monthNumber = monthNumber; }
 
     public BigDecimal getPaymentAmount() { return paymentAmount; }
     public void setPaymentAmount(BigDecimal paymentAmount) { this.paymentAmount = paymentAmount; }

@@ -24,13 +24,13 @@ public class AccountController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Account> getAccount(@PathVariable Long id) {
+    public ResponseEntity<Account> getAccount(@PathVariable Integer id) {
         Account account = accountService.getAccountById(id);
         return ResponseEntity.ok(account);
     }
 
     @DeleteMapping("/{accountId}/clients/{clientId}")
-    public ResponseEntity<Void> closeAccount(@PathVariable Long accountId, @PathVariable Long clientId) {
+    public ResponseEntity<Void> closeAccount(@PathVariable Integer accountId, @PathVariable String clientId) {
         accountService.closeAccount(accountId, clientId);
         return ResponseEntity.noContent().build();
     }

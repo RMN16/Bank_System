@@ -24,7 +24,7 @@ public class ClientController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Client> getClient(@PathVariable Long id) {
+    public ResponseEntity<Client> getClient(@PathVariable String id) {
         Client client = clientService.getClientById(id);
         return ResponseEntity.ok(client);
     }
